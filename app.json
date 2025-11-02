@@ -1,0 +1,93 @@
+{
+  "expo": {
+    "name": "Find Your Passion",
+    "slug": "find-your-passion",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.findyourpassion.app",
+      "buildNumber": "1.0.0",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Nous avons besoin de votre position pour vous montrer les activités proches de vous",
+        "NSCameraUsageDescription": "Nous avons besoin de l'accès à la caméra pour prendre des photos d'activités",
+        "NSPhotoLibraryUsageDescription": "Nous avons besoin d'accéder à vos photos pour ajouter des images d'activités",
+        "NSUserNotificationUsageDescription": "Nous avons besoin de vous envoyer des notifications pour vos réservations",
+        "NSContactsUsageDescription": "Nous avons besoin d'accéder à vos contacts pour partager des activités",
+        "NSCalendarsUsageDescription": "Nous avons besoin d'accéder à votre calendrier pour ajouter vos réservations"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.findyourpassion.app",
+      "versionCode": 1,
+      "permissions": [
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.READ_CONTACTS",
+        "android.permission.WRITE_CALENDAR",
+        "android.permission.READ_CALENDAR"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Nous avons besoin de votre position pour vous montrer les activités proches de vous"
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Nous avons besoin de l'accès à la caméra pour prendre des photos d'activités"
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#ffffff",
+          "sounds": ["./assets/notification-sound.wav"]
+        }
+      ],
+      [
+        "expo-sqlite",
+        {
+          "enableFTS": true
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "tsconfigPaths": true
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "your-project-id"
+      }
+    },
+    "owner": "your-username"
+  }
+}
+

@@ -1,0 +1,82 @@
+{
+  "cli": {
+    "version": ">= 5.0.0"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "android": {
+        "gradleCommand": ":app:assembleDebug"
+      },
+      "ios": {
+        "buildConfiguration": "Debug"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "channel": "preview",
+      "android": {
+        "buildType": "apk"
+      },
+      "ios": {
+        "simulator": true
+      }
+    },
+    "staging": {
+      "channel": "staging",
+      "distribution": "internal",
+      "env": {
+        "ENVIRONMENT": "staging",
+        "API_URL": "https://staging-api.findyourpassion.com ",
+        "STRIPE_PUBLISHABLE_KEY": "pk_test_staging",
+        "SENTRY_DSN": "https://staging@sentry.io/project ",
+        "POSTHOG_API_KEY": "phc_staging_key"
+      },
+      "android": {
+        "buildType": "app-bundle"
+      },
+      "ios": {
+        "buildConfiguration": "Release"
+      }
+    },
+    "production": {
+      "channel": "production",
+      "env": {
+        "ENVIRONMENT": "production",
+        "API_URL": "https://api.findyourpassion.com ",
+        "STRIPE_PUBLISHABLE_KEY": "pk_live_production",
+        "SENTRY_DSN": "https://production@sentry.io/project ",
+        "POSTHOG_API_KEY": "phc_production_key"
+      },
+      "android": {
+        "buildType": "app-bundle"
+      },
+      "ios": {
+        "buildConfiguration": "Release"
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "appleId": "your-apple-id@example.com",
+        "ascAppId": "1234567890",
+        "appleTeamId": "YOUR_TEAM_ID"
+      },
+      "android": {
+        "serviceAccountKeyPath": "./path/to/service-account-key.json",
+        "track": "production",
+        "releaseStatus": "draft"
+      }
+    }
+  },
+  "update": {
+    "production": {
+      "channel": "production"
+    },
+    "staging": {
+      "channel": "staging"
+    }
+  }
+}
